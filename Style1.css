@@ -1,0 +1,628 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  color: #333;
+}
+ 
+header {
+  background: #005A9C; /* Sử dụng một màu xanh đậm chuyên nghiệp */
+  color: white;
+  padding: 15px 30px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.header-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0; /* Sửa lỗi flexbox overflow */
+}
+
+.header-logo {
+  height: 100px; /* Điều chỉnh kích thước logo */
+  width: auto;
+}
+
+.header-center-banners {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-banner {
+  height: 120px; /* Điều chỉnh kích thước banner */
+  width: auto;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Các style cũ không cần thiết nữa */
+.logo {
+  width: 100%;
+  height: 100%; /* Cho phép div logo chiếm hết chiều cao header */
+}
+
+.logo img {
+  height: 100%; /* Đặt chiều cao 100% để bằng với header */
+  width: 100%; /* Đặt chiều rộng 100% để bằng với header */
+  object-fit: cover; /* Giữ tỷ lệ ảnh, cắt phần thừa nếu cần */
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: white; /* Đổi màu chữ thành trắng để nổi bật */
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* --- Bắt đầu phần Banner Slider --- */
+.slider-container {
+  width: 100%;
+  max-height: 500px; /* 🎨 Bạn có thể điều chỉnh chiều cao tối đa của banner tại đây */
+  overflow: hidden;
+  position: relative;
+}
+
+.slider {
+  width: 400%; /* 100% cho mỗi ảnh, tổng 4 ảnh là 400% */
+  display: flex;
+  position: relative;
+  transition: transform 0.5s ease-in-out; /* Thêm hiệu ứng trượt mượt */
+}
+
+.slider img {
+  width: 25%; /* Mỗi ảnh chiếm 1/4 chiều rộng của slider */
+  height: auto;
+  object-fit: cover;
+}
+
+/* Xóa animation cũ */
+
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  cursor: pointer;
+  padding: 15px;
+  font-size: 20px;
+  z-index: 10;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s;
+}
+
+.slider-btn:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.prev-btn {
+  left: 20px;
+}
+
+.next-btn {
+  right: 20px;
+}
+/* --- Kết thúc phần Banner Slider --- */
+
+.features {
+  padding: 40px 20px;
+  background: white;
+}
+.features-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 30px;
+}
+
+.features-left {
+  flex: 4; /* Tăng tỷ lệ không gian cho cột trái, làm cột phải nhỏ hơn */
+}
+
+.features-right {
+  flex: 1; /* Chiếm 1/3 không gian */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.features h1 {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 32px;
+}
+
+.main-feature {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  margin-bottom: 30px; /* Khoảng cách đến 3 tin phụ */
+}
+
+.main-feature-image {
+  width: 50%;
+  height: 280px; /* Thu nhỏ ảnh chính */
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.main-feature-content {
+  width: 50%;
+}
+
+.main-feature-content h3 {
+  font-size: 22px; /* Thu nhỏ tiêu đề chính */
+  line-height: 1.4;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.main-feature-content p {
+  font-size: 14px; /* Thu nhỏ đoạn mô tả */
+  line-height: 1.6;
+  color: #555;
+}
+
+.sub-features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 cột cho tin phụ */
+  gap: 25px;
+}
+
+.sub-feature img {
+  width: 100%;
+  height: 150px; /* Làm ảnh to ra một chút */
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.sub-feature h4 {
+  font-size: 15px; /* Thu nhỏ tiêu đề tin phụ */
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.features-right img {
+  width: 100%;
+  height: 135px; /* Đặt chiều cao cố định để các ảnh cân đối */
+  object-fit: cover; /* Giữ tỷ lệ ảnh, không bị méo */
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.features-right img:first-child {
+  /* Tăng chiều cao cho ảnh đầu tiên để nó dài ra */
+  height: 400px; 
+}
+
+footer {
+  padding: 40px 20px;
+  background: #005A9C; /* Đồng bộ màu với header */
+  color: white;
+  text-align: center; /* Căn giữa nội dung trong footer */
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.footer-banner-main {
+  width: 250px; /* Làm cho logo rộng ra */
+  height: auto; /* Chiều cao tự động theo tỷ lệ */
+  opacity: 0.9;
+  margin-bottom: 20px; /* Tạo khoảng cách với hàng logo bên dưới */
+}
+
+.partner-logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px; /* Khoảng cách giữa các logo */
+  flex-wrap: wrap;
+}
+
+.partner-logos img {
+  height: 60px; /* Chiều cao cho các logo đối tác */
+  width: auto;
+}
+.menu{
+    width: 100%;
+    background-color: #007bff; /* Màu xanh nhạt cho menu */
+}
+.menu ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.menu ul li{
+    padding: 0;
+    list-style: none;
+    margin: 0; /* Loại bỏ margin mặc định của ul */
+}
+.menu ul li a {
+  text-decoration: none;
+  color: white;
+  padding: 15px 25px;
+  display: block;
+}
+.multimedia-section {
+  background: linear-gradient(135deg, #1a4a5c 0%, #2d6d8a 100%);
+color: white;
+  padding: 50px 20px;
+  margin-top: 0;
+}
+
+.multimedia-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.multimedia-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40px;
+  border-bottom: 2px solid rgba(255,255,255,0.2);
+  padding-bottom: 20px;
+}
+
+.play-icon {
+  background: #ff4444;
+  width: 35px;
+  height: 35px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20px;
+  position: relative;
+}
+
+.play-icon::before {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 12px solid white;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  margin-left: 3px;
+}
+
+.multimedia-nav {
+  display: flex;
+  gap: 50px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.multimedia-nav .active {
+  text-decoration: underline;
+}
+
+.multimedia-nav a {
+  color: white;
+  text-decoration: none;
+  transition: opacity 0.3s;
+}
+
+.multimedia-nav a:hover {
+  opacity: 0.8;
+}
+
+.multimedia-content-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr; /* Chia cột cho video lớn và các video nhỏ */
+  gap: 40px;
+  align-items: start; /* Căn các mục theo đầu cột */
+}
+
+.multimedia-grid {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 40px;
+  gap: 40px; 
+}
+
+.main-multimedia-article {
+  position: relative;
+}
+
+.main-multimedia-article .article-image {
+  width: 100%;
+  height: auto; /* Để chiều cao tự động theo tỷ lệ ảnh */
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.video-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 68, 68, 0.9);
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.3s;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.video-overlay:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.video-overlay::before {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 24px solid white;
+  border-top: 15px solid transparent;
+  border-bottom: 15px solid transparent;
+  margin-left: 5px;
+}
+
+.main-multimedia-article .article-title {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 18px;
+  line-height: 1.3;
+}
+
+.main-multimedia-article .article-description {
+  font-size: 15px;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.small-multimedia-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.small-multimedia-article {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.small-multimedia-article:nth-child(3) {
+  grid-column: 1 / 2; /* Video thứ 3 chiếm cột đầu tiên của hàng mới */
+}
+
+.small-multimedia-article .article-image {
+  width: 100%;
+  height: 160px; /* Điều chỉnh chiều cao ảnh nhỏ cho phù hợp */
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.small-multimedia-article .article-title {
+font-size: 20px; /* Đồng bộ kích thước tiêu đề */
+  font-weight: 500; /* Giảm độ đậm của tiêu đề video nhỏ */
+  line-height: 1.4;
+}
+
+.bottom-multimedia-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+.small-video-overlay {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(255, 68, 68, 0.9);
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.small-video-overlay:hover {
+  transform: scale(1.1);
+}
+
+.small-video-overlay::before {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 15px solid white;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  margin-left: 3px;
+}
+
+.tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #333;
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Responsive cho phần multimedia */
+@media (max-width: 768px) {
+  .multimedia-content-grid {
+    grid-template-columns: 1fr; /* Chuyển về 1 cột trên di động */
+    gap: 30px;
+  }
+
+  .multimedia-grid {
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .small-multimedia-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  
+  .multimedia-nav {
+    font-size: 18px;
+    gap: 30px;
+  }
+  
+  .main-multimedia-article .article-title {
+    font-size: 22px;
+  }
+  
+  .multimedia-section {
+    padding: 30px 15px;
+  }
+  
+  .video-overlay {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .video-overlay::before {
+    border-left: 20px solid white;
+    border-top: 12px solid transparent;
+    border-bottom: 12px solid transparent;
+  }
+  
+  .small-video-overlay {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .small-video-overlay::before {
+    border-left: 12px solid white;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+  }
+}
+
+/* --- Bắt đầu phần Banner cuối trang --- */
+.header-center1 {
+  display: flex;
+  justify-content: center; /* Căn giữa nội dung theo chiều ngang */
+  align-items: center;    /* Căn giữa nội dung theo chiều dọc (tùy chọn) */
+  padding: 50px 0;        /* Thêm một chút khoảng cách trên và dưới */
+  background: white;      /* Đặt nền trắng để đồng bộ */
+}
+
+.header-banner1 {
+  max-width: auto; /* Giới hạn chiều rộng tối đa của banner */
+  width: 100%;
+  height: 500px;
+}
+/* --- Kết thúc phần Banner cuối trang --- */
+.partner-carousel {
+  padding: 50px 20px;
+  background: #fff;
+}
+
+.partner-slider-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.partner-slider {
+  display: flex;
+  gap: 20px; /* Khoảng cách giữa các logo */
+  transition: transform 0.5s ease-in-out;
+}
+
+.partner-slider img {
+  height: 80px; /* Chiều cao của logo */
+  flex-basis: calc(20% - 16px); /* 5 logo trên hàng, trừ đi khoảng cách */
+  flex-shrink: 0;
+  object-fit: contain; /* Hiển thị toàn bộ logo */
+  transition: all 0.3s;
+}
+
+.partner-slider img:hover {
+  transform: scale(1.05); /* Thêm hiệu ứng phóng to nhẹ khi di chuột */
+}
+
+.partner-slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: #fff;
+  border: 1px solid #ddd;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  color: #333;
+  font-size: 16px;
+  z-index: 10;
+  transition: opacity 0.3s;
+}
+
+.partner-slider-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.partner-prev-btn {
+  left: 10px;
+}
+
+.partner-next-btn {
+  right: 10px;
+}
+
+.partner-logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px; /* Khoảng cách giữa các logo */
+  flex-wrap: wrap;
+}
+
+.partner-logos img {
+  height: 60px; /* Chiều cao cho các logo đối tác */
+  width: auto;
+}
